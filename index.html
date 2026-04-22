@@ -332,7 +332,7 @@
             // KONFIGURASI GITHUB PAGES
             // ==========================================
             // 1. Paste URL Web App GAS Anda di sini (Pastikan Akses: "Anyone" / "Siapa saja")
-            var GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycby8V5xA2PLhUIzNiJ1VtSSXYqLTHocPi-84M2xOzj4P1yvkd_Ymf6i47VfveGXwqb0/exec';
+            var GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyIPerze1i-tASAeXBhKtVohRRF8MmlxutPJn2AkNuXomqZgG3GQIEFruWJ7qcaOkA/exec';
             
             // 2. Bypass mode simulasi agar tampilan langsung terhubung ke mesin GAS Anda
             var google = { script: { run: {} } };
@@ -612,7 +612,16 @@
             // ==========================================
             // FORM & ACTIONS
             // ==========================================
-            window.openSelectModal = function(schoolId) {
+          window.openSelectModal = function(schoolId) {
+                // Validasi Waktu Pendaftaran di Tampilan
+                var now = new Date();
+                var startDate = new Date("2026-05-04T00:00:00+07:00");
+                var endDate = new Date("2026-05-08T23:59:59+07:00");
+                
+                if (now < startDate || now > endDate) {
+                    return Swal.fire('Pendaftaran Ditutup', 'Pendaftaran hanya dibuka pada 4 Mei 2026 (00.00) hingga 8 Mei 2026 (23.59) WIB.', 'warning');
+                }
+
                 var selectedSchool = dbSekolah.find(function(s) { return s.id === schoolId; });
                 if (!selectedSchool) return Swal.fire('Error', 'Data sekolah tidak ditemukan', 'error');
 
